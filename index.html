@@ -1,0 +1,977 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#ffffff">
+<meta name="robots" content="noindex, nofollow">
+<title>의료빅데이터분석 기말 예상문제 · 9–12주차</title>
+<style>
+  :root{
+    --bg:#f4f5f8;
+    --card:#ffffff;
+    --ink:#1b1f2a;
+    --ink-2:#4a5165;
+    --ink-3:#7b8298;
+    --line:#e5e8f0;
+    --line-2:#eef0f6;
+    --primary:#2b5ce6;
+    --primary-soft:#eef2ff;
+    --ok:#0f7a52;
+    --ok-soft:#eaf7f0;
+    --no:#c93a3a;
+    --no-soft:#fdefef;
+    --warn-bg:#fff8e8;
+    --warn-line:#f0d18a;
+    --warn-ink:#7a5310;
+    --radius:16px;
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html,body{margin:0;padding:0}
+  body{
+    background:var(--bg);
+    color:var(--ink);
+    font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Pretendard","Malgun Gothic","Noto Sans KR",system-ui,sans-serif;
+    font-size:15px;
+    line-height:1.6;
+    -webkit-text-size-adjust:100%;
+    word-break:keep-all;
+    overflow-wrap:break-word;
+  }
+  .wrap{max-width:820px;margin:0 auto;padding:0 16px}
+
+  /* ---------- header ---------- */
+  header{
+    position:sticky;top:0;z-index:20;
+    background:rgba(255,255,255,.94);
+    -webkit-backdrop-filter:saturate(180%) blur(12px);
+    backdrop-filter:saturate(180%) blur(12px);
+    border-bottom:1px solid var(--line);
+    padding:10px 0 8px;
+  }
+  .brand h1{
+    margin:0;font-size:16.5px;font-weight:750;letter-spacing:-.02em;
+    display:flex;align-items:center;gap:6px;
+  }
+  .brand h1 .dot{width:8px;height:8px;border-radius:50%;background:var(--primary);display:inline-block}
+  .brand p{margin:2px 0 0;font-size:11.5px;color:var(--ink-3);letter-spacing:-.01em}
+
+  .stats{display:flex;gap:8px;margin-top:9px;max-width:560px}
+  .stat{
+    flex:1;background:var(--line-2);border-radius:10px;padding:6px 8px 7px;text-align:center;
+  }
+  .stat .k{font-size:10.5px;color:var(--ink-3);letter-spacing:-.01em}
+  .stat .v{font-size:15px;font-weight:750;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+  .stat .v small{font-size:11px;font-weight:600;color:var(--ink-3)}
+  .stat.hl{background:var(--primary-soft)}
+  .stat.hl .v{color:var(--primary)}
+
+  .progress{height:5px;background:var(--line-2);border-radius:99px;margin-top:9px;overflow:hidden}
+  .progress > i{display:block;height:100%;width:0;background:linear-gradient(90deg,#4f7bf0,#2b5ce6);border-radius:99px;transition:width .35s ease}
+
+  .modes{
+    display:flex;gap:5px;margin-top:9px;overflow-x:auto;padding-bottom:2px;
+    scrollbar-width:none;-webkit-overflow-scrolling:touch;
+    -webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 18px),transparent);
+    mask-image:linear-gradient(90deg,#000 calc(100% - 18px),transparent);
+  }
+  .modes::-webkit-scrollbar{display:none}
+  .chip{
+    flex:0 0 auto;border:1px solid var(--line);background:#fff;color:var(--ink-2);
+    font:inherit;font-size:12px;font-weight:650;letter-spacing:-.01em;
+    padding:6px 10px;border-radius:99px;cursor:pointer;transition:.15s;
+  }
+  .chip:hover{border-color:#cfd6e6}
+  .chip.on{background:var(--ink);border-color:var(--ink);color:#fff}
+  .chip .cnt{font-variant-numeric:tabular-nums;opacity:.6;font-weight:600;margin-left:3px}
+
+  /* ---------- main ---------- */
+  main{padding:14px 0 8px}
+  .scope-note{
+    display:flex;align-items:center;justify-content:space-between;gap:10px;
+    margin:0 0 10px;font-size:12px;color:var(--ink-3);
+  }
+  .scope-note b{color:var(--ink-2);font-weight:700}
+  .reset{
+    border:1px solid var(--line);background:#fff;color:var(--ink-3);
+    font:inherit;font-size:11.5px;font-weight:600;padding:5px 10px;border-radius:9px;cursor:pointer;
+  }
+  .reset:hover{color:var(--no);border-color:#f0c9c9;background:#fffafa}
+
+  .card{
+    background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+    padding:16px 16px 15px;margin-bottom:12px;scroll-margin-top:14px;
+    box-shadow:0 1px 2px rgba(20,28,50,.03),0 6px 18px -14px rgba(20,28,50,.28);
+  }
+  .card.answered{border-color:#dfe4ef}
+  .cardhead{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-bottom:9px}
+  .num{
+    width:24px;height:24px;border-radius:8px;background:var(--primary-soft);color:var(--primary);
+    font-size:12px;font-weight:750;display:inline-flex;align-items:center;justify-content:center;
+    font-variant-numeric:tabular-nums;flex:0 0 auto;
+  }
+  .badge{
+    font-size:10.5px;font-weight:700;letter-spacing:-.01em;padding:2.5px 7px;border-radius:6px;
+    border:1px solid var(--line);color:var(--ink-3);background:#fafbfe;white-space:nowrap;
+  }
+  .badge.week{color:#2b5ce6;background:#f1f5ff;border-color:#dae3ff}
+  .badge.w10{color:#0f7a52;background:#edf9f3;border-color:#cdeadf}
+  .badge.w11{color:#8a4b00;background:#fff6e9;border-color:#f3ddba}
+  .badge.w12{color:#7a2fa8;background:#f8f0ff;border-color:#e9d6fa}
+  .mark{margin-left:auto;font-size:11px;font-weight:750;padding:2px 8px;border-radius:99px}
+  .mark.ok{color:var(--ok);background:var(--ok-soft)}
+  .mark.no{color:var(--no);background:var(--no-soft)}
+
+  .qtext{font-size:15px;line-height:1.72;letter-spacing:-.01em;color:var(--ink)}
+  .qtext p{margin:0 0 8px}
+  .qtext p:last-child{margin-bottom:0}
+  .qtext .num-inline{font-variant-numeric:tabular-nums}
+  .lead{color:var(--ink-2);font-size:14.5px}
+
+  /* matrix */
+  .mx{
+    display:inline-flex;align-items:stretch;vertical-align:middle;margin:.12em .18em;
+    font-size:.96em;line-height:1.28;
+  }
+  .mx::before,.mx::after{content:"";display:block;width:.24em;border:1.4px solid currentColor;opacity:.85}
+  .mx::before{border-right:0;border-radius:2px 0 0 2px}
+  .mx::after{border-left:0;border-radius:0 2px 2px 0}
+  .mx .mbody{display:flex;flex-direction:column;justify-content:center;padding:.1em .28em}
+  .mx .mrow{display:flex;justify-content:center}
+  .mx .mcell{
+    min-width:1.75em;text-align:center;padding:.03em .12em;
+    font-variant-numeric:tabular-nums;white-space:nowrap;
+  }
+  .mx.sm{font-size:.88em}
+  .mx.sm .mcell{min-width:1.55em}
+  .op{display:inline-block;margin:0 .3em;font-weight:600;color:var(--ink-2);vertical-align:middle}
+  .mathline{display:flex;align-items:center;flex-wrap:wrap;gap:2px 0;margin:6px 0 2px;overflow-x:auto;padding:1px 0}
+  .mathline::-webkit-scrollbar{display:none}
+
+  .frac{
+    display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;
+    font-size:.9em;line-height:1.12;margin:0 .14em;position:relative;top:-.06em;
+  }
+  .frac .fn{padding:0 .22em}
+  .frac .fd{padding:0 .22em;border-top:1.2px solid currentColor}
+
+  /* options */
+  .opts{display:flex;flex-direction:column;gap:7px;margin-top:12px}
+  .opt{
+    display:flex;align-items:flex-start;gap:9px;width:100%;text-align:left;
+    background:#fbfcfe;border:1px solid var(--line);border-radius:12px;
+    padding:9px 12px;font:inherit;font-size:14.2px;line-height:1.55;color:var(--ink);
+    cursor:pointer;transition:.14s;letter-spacing:-.01em;
+  }
+  .opt:hover:not(.locked){border-color:#c9d4ef;background:#f7f9ff}
+  .opt .bullet{flex:0 0 auto;color:var(--ink-3);font-weight:700;font-size:14px;line-height:1.55}
+  .opt.locked{cursor:default}
+  .opt.right{border-color:#9fd6bd;background:var(--ok-soft)}
+  .opt.right .bullet{color:var(--ok)}
+  .opt.wrong{border-color:#eeadad;background:var(--no-soft)}
+  .opt.wrong .bullet{color:var(--no)}
+  .opt.dim{opacity:.62}
+
+  /* short answer */
+  .answerbox{display:flex;gap:8px;margin-top:12px}
+  .answerbox input{
+    flex:1;min-width:0;font:inherit;font-size:15px;padding:10px 12px;
+    border:1px solid var(--line);border-radius:12px;background:#fbfcfe;color:var(--ink);
+    outline:none;transition:.15s;font-variant-numeric:tabular-nums;
+  }
+  .answerbox input::placeholder{color:#a7adbd}
+  .answerbox input:focus{border-color:#a9bcf0;background:#fff;box-shadow:0 0 0 3px rgba(43,92,230,.1)}
+  .answerbox input:disabled{background:#f6f7fb;color:var(--ink-2)}
+  .btn{
+    flex:0 0 auto;border:0;border-radius:12px;background:var(--primary);color:#fff;
+    font:inherit;font-size:14px;font-weight:700;padding:0 16px;cursor:pointer;transition:.15s;
+  }
+  .btn:hover{background:#2450cc}
+  .btn:disabled{background:#c8d0e2;cursor:default}
+  .given{display:flex;align-items:center;gap:8px;margin-top:12px;font-size:13px;color:var(--ink-3)}
+  .given b{color:var(--ink);font-weight:700;font-size:14.5px;font-variant-numeric:tabular-nums}
+  .given .ok-t{color:var(--ok)}
+  .given .no-t{color:var(--no)}
+
+  /* hint */
+  .hintrow{margin-top:11px}
+  .hintbtn{
+    border:1px dashed #cfd6e8;background:#fbfcff;color:var(--ink-2);
+    font:inherit;font-size:12.5px;font-weight:650;padding:6px 11px;border-radius:9px;cursor:pointer;
+  }
+  .hintbtn:hover{background:#f3f6ff;border-color:#b9c6e8}
+  .hint{
+    margin-top:8px;border-left:3px solid #cfd6e8;background:#fafbff;
+    padding:9px 12px;border-radius:0 10px 10px 0;font-size:13.4px;color:var(--ink-2);line-height:1.6;
+  }
+  .hint b{color:var(--ink)}
+
+  /* feedback */
+  .fb{margin-top:13px;border-radius:12px;padding:12px 13px 13px;border:1px solid;animation:pop .22s ease}
+  @keyframes pop{from{opacity:0;transform:translateY(-3px)}to{opacity:1;transform:none}}
+  .fb.ok{background:#f5fcf8;border-color:#cfeadd}
+  .fb.no{background:#fffafa;border-color:#f2d5d5}
+  .fbhead{display:flex;align-items:center;gap:7px;font-weight:750;font-size:14.2px;letter-spacing:-.01em;margin-bottom:9px}
+  .fb.ok .fbhead{color:var(--ok)}
+  .fb.no .fbhead{color:var(--no)}
+  .fbhead .ans{font-weight:650;color:var(--ink-2);font-size:13px;margin-left:auto;text-align:right}
+  .fbhead .ans b{color:var(--ink);font-weight:750}
+  .steps{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px}
+  .steps li{display:flex;gap:8px;font-size:13.8px;line-height:1.62;color:var(--ink-2)}
+  .steps li .sn{
+    flex:0 0 auto;width:18px;height:18px;border-radius:50%;background:#e8ecf7;color:#5a6478;
+    font-size:10.5px;font-weight:750;display:inline-flex;align-items:center;justify-content:center;margin-top:2px;
+  }
+  .steps li .st{min-width:0}
+  .steps b{color:var(--ink);font-weight:700}
+  .trap{
+    margin-top:10px;background:var(--warn-bg);border:1px solid var(--warn-line);
+    border-radius:9px;padding:8px 11px;font-size:13px;line-height:1.6;color:var(--warn-ink);
+  }
+  .trap b{font-weight:750}
+  .fbfoot{display:flex;justify-content:flex-end;margin-top:10px}
+  .retry{
+    border:1px solid var(--line);background:#fff;color:var(--ink-2);
+    font:inherit;font-size:12px;font-weight:650;padding:5px 11px;border-radius:8px;cursor:pointer;
+  }
+  .retry:hover{border-color:#c6d1ea;color:var(--primary)}
+
+  .empty{
+    background:#fff;border:1px dashed var(--line);border-radius:var(--radius);
+    padding:34px 18px;text-align:center;color:var(--ink-3);font-size:13.5px;line-height:1.7;
+  }
+  .empty .big{font-size:26px;display:block;margin-bottom:6px}
+
+  footer{padding:6px 0 30px;color:#9aa1b3;font-size:11.5px;line-height:1.7;text-align:center}
+  footer b{color:#7b8298;font-weight:650}
+
+  @media (max-width:520px){
+    .wrap{padding:0 13px}
+    body{font-size:15px}
+    .stats{gap:0;background:none;align-items:center;margin-top:5px}
+    .stat{flex:0 0 auto;background:none;padding:0;display:flex;align-items:baseline;gap:4px;text-align:left}
+    .stat + .stat::before{content:'·';margin:0 7px;color:#c3c9d7}
+    .stat .k{font-size:11.5px;color:var(--ink-3)}
+    .stat .v{font-size:13px}
+    .stat .v small{font-size:10.5px}
+    .stat.hl{background:none}
+    .modes{flex-wrap:wrap;-webkit-mask-image:none;mask-image:none;gap:4px}
+  }
+  @media (max-width:480px){
+    .wrap{padding:0 13px}
+    body{font-size:15px}
+    .card{padding:14px 13px 13px;border-radius:15px}
+    .qtext{font-size:14.6px;line-height:1.7}
+    .opt{font-size:13.8px;padding:9px 11px}
+    .stats{gap:6px}
+    .stat{padding:5px 4px 6px}
+    .stat .v{font-size:14px}
+    .mx .mcell{min-width:1.62em;padding:.03em .08em}
+    .mx.sm .mcell{min-width:1.4em}
+    .fbhead{flex-wrap:wrap}
+    .fbhead .ans{margin-left:0;width:100%;text-align:left}
+  }
+  @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <div class="brand">
+      <h1><span class="dot"></span>의료빅데이터분석 기말 예상문제</h1>
+      <p>9–12주차 · 행렬연산 · 표준화/상관행렬 · CNN · PCA · 전 24문항</p>
+    </div>
+
+    <div class="stats">
+      <div class="stat"><div class="k">진행</div><div class="v"><span id="s-done">0</span><small>/<span id="s-total">24</span></small></div></div>
+      <div class="stat"><div class="k">정답률</div><div class="v"><span id="s-rate">–</span></div></div>
+      <div class="stat hl"><div class="k">점수</div><div class="v"><span id="s-score">0</span><small>점</small></div></div>
+    </div>
+
+    <div class="progress"><i id="pbar"></i></div>
+
+    <nav class="modes" id="modes" aria-label="풀이 범위 선택" role="tablist"></nav>
+  </div>
+</header>
+
+<main>
+  <div class="wrap">
+    <div class="scope-note">
+      <span id="scope-label">전체 24문항</span>
+      <button class="reset" id="reset">기록 초기화</button>
+    </div>
+    <div id="list"></div>
+  </div>
+</main>
+
+<footer class="wrap">
+  정답 수치는 9–12주차 판서·자료를 기준으로 Python으로 전부 재검산했습니다.<br>
+  <b>계산 순서만 지키면 점수는 따라옵니다.</b> 막히면 힌트 → 풀이 순서로 보세요.
+</footer>
+
+<script>
+/* =========================================================================
+   문제 데이터
+   -------------------------------------------------------------------------
+   · 새 주차(예: 13주차) 문제를 추가하려면 아래 QUESTIONS 배열 끝에 객체를 붙이면 됩니다.
+     { id:'w13-1', week:13, type:'mc'|'short', tag:'주제', q:'문제 HTML',
+       options:[...], answer:0,            // 객관식: 정답 보기 index(0부터)
+       accept:['14'], display:'14',        // 단답형: 인정 답안 목록, 화면에 보여줄 정답
+       steps:['1단계','2단계','3단계'], trap:'함정', hint:'힌트' }
+   · 행렬은 M([[1,2],[3,4]]), 분수는 F(1,'n−1') 로 그립니다.
+   ========================================================================= */
+const M = rows => '<span class="mx"><span class="mbody">' + rows.map(r =>
+    '<span class="mrow">' + r.map(c => '<span class="mcell">' + String(c).replace(/^-/, '−') + '</span>').join('') + '</span>'
+  ).join('') + '</span></span>';
+const F = (a, b) => '<span class="frac"><span class="fn">' + a + '</span><span class="fd">' + b + '</span></span>';
+const SUP = s => '<sup>' + s + '</sup>';
+
+const QUESTIONS = [
+
+/* ===================== 9주차 ===================== */
+{
+  id:'w9-1', week:9, type:'mc', tag:'행렬 곱 · 차원',
+  q:'A는 2×3 행렬, B는 3×4 행렬이다. 옳은 것은?',
+  options:[
+    'AB, BA 모두 정의된다.',
+    'AB는 2×4 행렬로 정의되고, BA도 2×4 행렬로 정의된다.',
+    'AB는 2×4 행렬로 정의되지만, BA는 정의되지 않는다.',
+    'AB조차 정의되지 않는다.'
+  ],
+  answer:2,
+  steps:[
+    '곱셈 AB가 정의되는 조건은 딱 하나 — <b>A의 열 수 = B의 행 수</b>. A의 열 3 = B의 행 3이므로 AB는 정의된다.',
+    '결과 차원은 <b>(A의 행) × (B의 열)</b> = 2×4.',
+    'BA는 B의 열 4 ≠ A의 행 2이므로 아예 정의되지 않는다. AB가 된다고 BA도 되는 것이 아니다.'
+  ],
+  trap:'“곱하면 양쪽 다 된다”가 대표 함정. 차원이 맞을 때만 정의되고, 한쪽만 성립할 수 있다. BA는 B의 열 4와 A의 행 2가 맞지 않아 아예 막힌다.',
+  hint:'곱셈이 되는 조건은 하나뿐 — 앞 행렬의 열 수 = 뒤 행렬의 행 수.'
+},
+{
+  id:'w9-2', week:9, type:'short', tag:'행렬 곱 · 원소 계산',
+  q:'A = ' + M([[1,2,3],[4,5,6]]) + ', B = ' + M([[1,0],[2,1],[0,1]]) + ' 일 때, AB의 (2,1) 원소 값을 구하시오.',
+  accept:['14'], display:'14', placeholder:'예: 14',
+  steps:[
+    'A는 2×3, B는 3×2 → A의 열 3 = B의 행 3이므로 곱이 정의되고 결과는 <b>2×2</b>.',
+    '(2,1) 원소는 <b>A의 2행과 B의 1열</b>을 짝지어 곱하고 더한다.',
+    '4·1 + 5·2 + 6·0 = 4 + 10 + 0 = <b>14</b>'
+  ],
+  trap:'B의 2열을 쓰면 4·0 + 5·1 + 6·1 = 11 — 그건 (2,2) 값이다. 행은 A, 열은 B에서 가져와야 한다.',
+  hint:'(i, j) 원소 = A의 i행 × B의 j열(내적).'
+},
+{
+  id:'w9-3', week:9, type:'short', tag:'벡터 · 크기',
+  q:'벡터 a = (3, 4)의 크기 |a|를 구하시오. <span class="lead">(방향은 tan' + SUP('−1') + '(4/3) ≈ 53.1°)</span>',
+  accept:['5'], display:'5', placeholder:'예: 5',
+  steps:[
+    '벡터의 크기 = <b>√(a₁² + a₂²)</b> — 성분을 제곱해서 더한 뒤 루트.',
+    '3² + 4² = 9 + 16 = 25',
+    '√25 = <b>5</b>'
+  ],
+  trap:'성분을 그냥 더해 3 + 4 = 7로 쓰는 실수. 크기는 제곱합에 루트다.',
+  hint:'피타고라스 정리와 같은 식이다.'
+},
+{
+  id:'w9-4', week:9, type:'mc', tag:'행렬 정의 · aᵢⱼ',
+  q:'A = ' + M([[1,2,3],[4,5,6]]) + ' 일 때, A의 차원과 원소 a₂₃의 값으로 옳은 것은?',
+  options:['2×3, 6','3×2, 6','2×3, 5','3×2, 5'],
+  answer:0,
+  steps:[
+    '행이 몇 개인지, 열이 몇 개인지 직접 센다 → <b>행 2개, 열 3개 = 2×3</b>.',
+    'a<sub>ij</sub>에서 <b>i = 행 index, j = 열 index</b>. 즉 a₂₃은 2행 3열.',
+    '2행 3열의 값은 <b>6</b>.'
+  ],
+  trap:'행과 열을 바꿔 3×2로 쓰거나, a₂₃을 “3행 2열”로 읽는 것. 판서에도 m=3, n=3처럼 적힌 실수가 있으니 직접 세는 습관이 안전하다.',
+  hint:'행이 먼저(i), 열이 나중(j).'
+},
+{
+  id:'w9-5', week:9, type:'mc', tag:'덧셈 · 곱셈 조건',
+  q:'A는 3×2, B도 3×2 행렬이다. 두 행렬로 가능한 연산만 고른 것은?',
+  options:['A+B 와 AB','A+B 만','AB 만','둘 다 불가능'],
+  answer:1,
+  steps:[
+    '덧셈/뺄셈은 <b>모양이 완전히 같으면</b> 가능 → 3×2끼리이므로 A+B 가능.',
+    '곱셈 AB는 A의 열 2 = B의 행 3 ? → 2 ≠ 3이므로 불가.',
+    '따라서 가능한 것은 <b>A+B</b> 뿐.'
+  ],
+  trap:'“차원이 같으면 곱셈도 된다”는 혼동. 덧셈 조건은 모양 일치, 곱셈 조건은 앞의 열 = 뒤의 행으로 서로 다르다.',
+  hint:'덧셈은 모양, 곱셈은 앞의 열 = 뒤의 행.'
+},
+{
+  id:'w9-6', week:9, type:'short', tag:'전치 · ZᵀZ',
+  q:'A = ' + M([[1,2,3],[4,5,6]]) + ' 일 때, A' + SUP('T') + 'A의 (1,1) 원소 값을 구하시오.',
+  accept:['17'], display:'17', placeholder:'예: 17',
+  steps:[
+    'A' + SUP('T') + '는 3×2 → A' + SUP('T') + 'A는 <b>3×3</b>. (안쪽 2가 사라진다)',
+    'A' + SUP('T') + '의 1행 = A의 1열 = (1, 4).',
+    '(1,1) = 1·1 + 4·4 = 1 + 16 = <b>17</b>'
+  ],
+  trap:'AA' + SUP('T') + '(2×2)를 계산해 버리거나, (1,2) 값 1·2 + 4·5 = 22를 답하는 것. 전치하면 행↔열이 바뀐다.',
+  hint:'A' + SUP('T') + 'A의 (1,1)은 A의 1열끼리 내적.'
+},
+
+/* ===================== 10주차 ===================== */
+{
+  id:'w10-1', week:10, type:'mc', tag:'상관행렬 · 차원',
+  q:'n = 6, m = 3인 표준화 행렬 Z에 대해 R = ' + F(1,'n−1') + 'Z' + SUP('T') + 'Z의 차원은?',
+  options:['6×6','3×3','6×3','3×6'],
+  answer:1,
+  steps:[
+    'Z는 6×3 → Z' + SUP('T') + '는 <b>3×6</b>.',
+    'Z' + SUP('T') + 'Z = (3×6)(6×3) = <b>3×3</b>.',
+    '상관행렬은 언제나 <b>m×m</b> — 특징 수 × 특징 수. 사람(n)은 곱하면서 사라진다.'
+  ],
+  trap:'ZZ' + SUP('T') + '(6×6)와 혼동하는 것. ①은 사람 사이 유사도 행렬이고, ④ 3×6은 곱의 결과 차원이 아니다.',
+  hint:'Z' + SUP('T') + '가 먼저 — 곱의 가운데에서 n이 만나 사라진다.'
+},
+{
+  id:'w10-2', week:10, type:'short', tag:'표준화 z',
+  q:'어떤 특징의 값이 2, 4, 6 (n = 3)일 때, 6을 표준화한 z 값을 구하시오. <span class="lead">(표본표준편차, 분모 n−1)</span>',
+  accept:['1'], display:'1', placeholder:'예: 1',
+  steps:[
+    '평균 = (2 + 4 + 6) / 3 = <b>4</b>.',
+    '편차 −2, 0, 2 → 제곱합 8 → 분산 = 8 / (3−1) = 4 → 표본표준편차 s = <b>2</b>.',
+    'z = (x − x̄) / s = (6 − 4) / 2 = <b>1</b>'
+  ],
+  trap:'분모를 n = 3으로 쓰면 s = √(8/3) ≈ 1.63 → z ≈ 1.22로 틀린다. 또 표준편차 대신 분산 4로 나눠 0.5가 되는 실수.',
+  hint:'z = (x − 평균) / 표본표준편차, 분모는 n−1.'
+},
+{
+  id:'w10-3', week:10, type:'short', tag:'상관행렬 · 원소 계산',
+  q:'다음 표준화 행렬 Z(n = 5, m = 2)로 상관행렬 R을 구할 때, R의 (1,2) 원소 값을 구하시오.' +
+    '<div class="mathline">Z = ' + M([[1,-1],[1,0],[0,1],[-1,1],[-1,-1]]) + '</div>',
+  accept:['-0.25','-1/4','−0.25','-.25'], display:'−0.25 (−¼)', placeholder:'예: -0.25',
+  steps:[
+    'Z' + SUP('T') + 'Z의 (1,2) = 두 열의 곱의 합 = 1·(−1) + 1·0 + 0·1 + (−1)·1 + (−1)·(−1) = <b>−1</b>.',
+    '(참고) 대각 (1,1) = 1 + 1 + 0 + 1 + 1 = 4, (2,2) = 4 → Z' + SUP('T') + 'Z = ' + M([[4,-1],[-1,4]]) + '.',
+    'R = ' + F(1,'n−1') + 'Z' + SUP('T') + 'Z 이므로 1/4을 곱해 (1,2) = <b>−0.25</b>.'
+  ],
+  trap:'① 1/(n−1) 나눗셈을 빼먹고 −1로 답하기 ② 부호를 놓쳐 0.25 ③ 대각 원소를 0으로 두기(대각은 1). 세 가지가 다 감점 포인트다.',
+  hint:'R의 (i,j) = (두 열의 곱의 합) ÷ (n−1). 부호를 살려서.'
+},
+{
+  id:'w10-4', week:10, type:'mc', tag:'상관행렬 · 대각원소',
+  q:'상관행렬 R의 대각원소 R<sub>ii</sub>에 대한 설명으로 옳은 것은?',
+  options:['데이터마다 직접 계산해서 넣는다.','항상 0이다.','자기 자신과의 상관이므로 1이다.','표본 수가 적으면 0.98처럼 나온다.'],
+  answer:2,
+  steps:[
+    'R은 “특징 i와 특징 j의 상관계수”를 (i, j) 자리에 놓은 행렬이다.',
+    'i = j이면 자기 자신과의 상관 → 표준화된 값의 제곱합 ÷ (n−1) = <b>1</b>.',
+    '그래서 대각은 계산하지 않고 1로 채운다.'
+  ],
+  trap:'“n이 작으면 대각도 0.98”이라는 선지는 비대각(상관계수) 이야기를 끌어온 함정. 대각은 정확히 1로 채운다.',
+  hint:'자기 자신과의 상관은 얼마일까?'
+},
+{
+  id:'w10-5', week:10, type:'mc', tag:'상관행렬 · 성질',
+  q:'상관행렬 R에 대한 설명으로 <b>옳지 않은</b> 것은?',
+  options:['정방행렬이다.','R<sub>ij</sub> = R<sub>ji</sub>인 대칭행렬이다.','R<sub>ij</sub> = −R<sub>ji</sub>인 반대칭행렬이다.','대각원소는 1이다.'],
+  answer:2,
+  steps:[
+    'R은 m×m <b>정방행렬</b>.',
+    '(i, j)와 (j, i)는 같은 두 열의 곱의 합이므로 값이 같다 → <b>대칭</b>.',
+    '부호를 뒤집는 순간 반대칭(skew-symmetric)이 되어 버리므로 ③이 틀린 설명.'
+  ],
+  trap:'대칭과 반대칭을 뒤집는 것이 대표 오답. “R<sub>ij</sub> = R<sub>ji</sub>”가 맞고, 부호가 붙으면 틀린 것.',
+  hint:'(1,2)와 (2,1) 자리의 값은 서로 같다.'
+},
+{
+  id:'w10-6', week:10, type:'short', tag:'상관행렬 · 계산량',
+  q:'n = 6, m = 3인 데이터에서 R = ' + F(1,'n−1') + 'Z' + SUP('T') + 'Z 를 손으로 구할 때, 실제로 값을 계산해야 하는 원소는 몇 개인가? <span class="lead">(대각·대칭 이용)</span>',
+  accept:['3','3개'], display:'3개', placeholder:'예: 3',
+  steps:[
+    'R은 3×3 → 자리는 9개.',
+    '대각 3개는 <b>1로 고정</b>되므로 계산하지 않는다.',
+    '대칭이므로 위쪽 3개 (1,2), (1,3), (2,3)만 계산하고 나머지는 그대로 옮겨 적는다 → <b>3개</b>.'
+  ],
+  trap:'9개라고 답하면 대각·대칭을 모두 무시한 것. 교수님 기준 “대각은 구할 필요 없다”는 부분이 배점 포인트다.',
+  hint:'3×3에서 대각 3개는 1, 나머지 6개는 3쌍이다.'
+},
+
+/* ===================== 11주차 ===================== */
+{
+  id:'w11-1', week:11, type:'short', tag:'CNN · 특징맵 크기',
+  q:'256×256 입력 영상에 5×5 커널을 stride 1로 적용할 때, 특징맵 한 변의 길이를 구하시오.',
+  accept:['252','252x252','252×252'], display:'252 (252×252)', placeholder:'예: 252',
+  steps:[
+    '커널이 입력 위를 옮겨 갈 수 있는 <b>위치의 수</b>가 결과 한 변의 길이 → n − m + 1.',
+    '256 − 5 + 1',
+    '= <b>252</b> → 특징맵은 252×252. (판서 예: 256−5+1 = 252)'
+  ],
+  trap:'256 − 5 = 251처럼 +1을 빼먹는 것이 가장 흔한 감점. “크기는 그대로다”도 오답.',
+  hint:'특징맵 = n − m + 1 (stride 1, 패딩 없음).'
+},
+{
+  id:'w11-2', week:11, type:'short', tag:'CNN · 합성곱 원소',
+  q:'다음 6×6 입력에 2×2 커널 ' + M([[-1,0],[0,1]]) + ' 을 stride 1로 적용할 때, 특징맵의 (1,1) 원소 값을 구하시오.' +
+    '<div class="mathline">' + M([[10,10,11,11,12,12],[13,13,14,14,15,15],[16,16,18,18,20,20],[22,22,23,23,24,24],[24,24,25,25,26,26],[30,30,34,34,36,36]]) + '</div>',
+  accept:['3'], display:'3', placeholder:'예: 3',
+  steps:[
+    '커널을 입력 왼쪽 위에 겹치고(overlay) <b>같은 위치끼리</b> 곱한다: (−1)·10 + 0·10 + 0·13 + 1·13.',
+    '0이 붙은 항은 사라지고 −10 + 13만 남는다.',
+    '= <b>3</b> — 이 커널은 “오른쪽 아래 − 왼쪽 위”를 뽑는 우하단−좌상단 필터.'
+  ],
+  trap:'일반 행렬 곱처럼 행×열 내적으로 계산하거나, 부호를 뒤집어 −3으로 답하는 것. 커널 0 자리까지 더해 13이 되는 실수도 있다.',
+  hint:'overlay 후 원소별 곱 → 전부 더한다.'
+},
+{
+  id:'w11-3', week:11, type:'short', tag:'CNN · 특징맵 원소',
+  q:'같은 입력·커널(stride 1)에서 특징맵의 (3,2) 원소 값을 구하시오.',
+  accept:['7'], display:'7', placeholder:'예: 7',
+  steps:[
+    '특징맵 (3,2)는 입력의 3~4행, 2~3열 창에서 나온다 → ' + M([[16,18],[22,23]]) + '.',
+    '(−1)·16 + 0·18 + 0·22 + 1·23',
+    '= 23 − 16 = <b>7</b>'
+  ],
+  trap:'(i, j)를 0부터 세어 한 칸 밀리면 6이 된다. 또 부호를 반대로 해 −7로 답하는 실수.',
+  hint:'특징맵 (i,j)는 입력의 (i,j)~(i+1,j+1) 창에서 나온다.'
+},
+{
+  id:'w11-4', week:11, type:'mc', tag:'CNN · pooling',
+  q:'위에서 구한 5×5 특징맵의 첫 2×2 창이 ' + M([[3,4],[3,5]]) + ' 일 때, 2×2 <b>Max pooling</b>(stride 1)을 적용한 결과의 (1,1) 값은?',
+  options:['3.75','5','11','4'],
+  answer:1,
+  steps:[
+    'Max pooling은 2×2 창 안에서 <b>가장 큰 값 하나</b>를 고른다.',
+    '창 [[3, 4], [3, 5]]의 최댓값 = <b>5</b>.',
+    '(참고) 같은 창의 Average pooling은 (3+4+3+5)/4 = 3.75. pooling 후 크기는 5×5 → 4×4.'
+  ],
+  trap:'평균 3.75를 답하거나, 특징맵 전체 최댓값(11)을 답하는 것. Max는 “창 하나당 1개”다.',
+  hint:'Max는 4개 중 최댓값 하나, Average는 4로 나눈 평균.'
+},
+{
+  id:'w11-5', week:11, type:'mc', tag:'CNN · pooling/stride',
+  q:'pooling에 대한 설명으로 <b>옳지 않은</b> 것은?',
+  options:[
+    '2×2 창에서 최댓값을 고르는 Max pooling이 대표적이다.',
+    'Average pooling은 창의 평균을 낸다.',
+    'pooling을 하면 특징맵의 크기가 줄어 연산량이 감소한다.',
+    'pooling의 stride는 반드시 합성곱의 stride와 같아야 한다.'
+  ],
+  answer:3,
+  steps:[
+    'pooling은 특징맵을 2×2 창으로 묶어 Max 또는 평균 <b>하나</b>로 줄이는 단계.',
+    '그래서 크기가 줄고 연산량이 감소한다.',
+    'stride는 pooling에서 따로 정하는 값 — 합성곱 stride와 <b>무관</b>. 교수님: “풀링은 스트라이드와 아무 연관성 없어요.”'
+  ],
+  trap:'11주차 자료 맨 끝 “총정리” 슬라이드에는 pooling stride = 합성곱 stride로 적혀 있어 헷갈린다. 시험에서 조건이 제시되면 그 조건을 따르고, 개념 문제에서는 “별개”가 답.',
+  hint:'풀링은 합성곱 결과를 만든 뒤 따로 하는 단계다.'
+},
+{
+  id:'w11-6', week:11, type:'mc', tag:'CNN · 합성곱 원리',
+  q:'CNN의 합성곱(convolution) 연산에 대한 설명으로 옳은 것은?',
+  options:[
+    '두 행렬의 행과 열을 내적하는 일반 행렬 곱이다.',
+    '커널과 입력의 같은 위치 원소끼리 곱해서 모두 더한다.',
+    '커널의 모든 원소를 1로 고정한다.',
+    '결과는 항상 입력보다 크다.'
+  ],
+  answer:1,
+  steps:[
+    '커널을 입력 위에 겹쳐(overlay) 같은 위치끼리 곱한다.',
+    '그 값들을 <b>전부 더해</b> 특징맵의 한 칸에 놓는다 — 원소별 곱 후 합(스칼라 1개).',
+    '그래서 일반 행렬 곱(행×열 내적)과 다르고, 결과 크기는 n − m + 1로 <b>작아진다</b>.'
+  ],
+  trap:'“행렬 곱이니까 행×열 내적”이라고 답하는 것. 일반 곱 AB는 조건(열=행)과 결과 차원이 모두 다르다.',
+  hint:'커널을 얹어 같은 자리끼리 곱하고 전부 더한다.'
+},
+
+/* ===================== 12주차 ===================== */
+{
+  id:'w12-1', week:12, type:'short', tag:'det 2×2',
+  q:'A = ' + M([[1,2],[1,2]]) + ' 일 때, det(A)의 값을 구하시오.',
+  accept:['0'], display:'0', placeholder:'예: 0',
+  steps:[
+    '2×2 행렬식 = a₁₁a₂₂ − a₁₂a₂₁ (주대각선 곱 − 반대대각선 곱).',
+    '= 1·2 − 2·1',
+    '= <b>0</b> → 역행렬이 없다. 상관행렬이 이 모양이면 PCA가 성립하지 않는다.'
+  ],
+  trap:'부호를 놓쳐 1·2 + 2·1 = 4로 답하는 것. det = 0의 의미(“역행렬 없음”)까지가 답의 핵심이다.',
+  hint:'주대각선 곱에서 반대대각선 곱을 뺀다.'
+},
+{
+  id:'w12-2', week:12, type:'short', tag:'det 3×3',
+  q:'B = ' + M([[2,0,1],[1,3,2],[4,1,0]]) + ' 의 행렬식을 구하시오.',
+  accept:['-15','−15'], display:'−15', placeholder:'예: -15',
+  steps:[
+    '사루스로 <b>더하는 3항</b>: 2·3·0 + 0·2·4 + 1·1·1 = 0 + 0 + 1 = 1.',
+    '<b>빼는 3항</b>: 4·3·1 + 1·0·0 + 2·2·1 = 12 + 0 + 4 = 16.',
+    'det = 1 − 16 = <b>−15</b>'
+  ],
+  trap:'빼는 3항을 더해 17로 만들거나, 부호를 빠뜨려 15로 답하기. 사루스의 방향(오른쪽 아래 +, 왼쪽 아래 −)을 꼭 확인.',
+  hint:'오른쪽 아래로 가는 3항은 +, 왼쪽 아래로 가는 3항은 −.'
+},
+{
+  id:'w12-3', week:12, type:'short', tag:'고유값',
+  q:'R = ' + M([[1,0.8],[0.8,1]]) + ' 의 고유값 중 큰 값 λ₁을 구하시오.',
+  accept:['1.8'], display:'1.8', placeholder:'예: 1.8',
+  steps:[
+    'det(R − λI) = (1 − λ)² − 0.8² = 0.',
+    '1 − λ = ±0.8',
+    'λ₁ = <b>1.8</b>, λ₂ = 0.2 (λ₁ + λ₂ = trace = 2 로 검산 가능)'
+  ],
+  trap:'대각만 보고 1이라 답하기 / 비대각 0.8을 그대로 고유값으로 착각 / 부호를 놓쳐 0.2만 답하기.',
+  hint:'det(R − λI) = 0. 2×2 대칭행렬은 (대각 − λ)² − (비대각)² 꼴.'
+},
+{
+  id:'w12-4', week:12, type:'mc', tag:'PCA · 주성분 벡터',
+  q:'R = ' + M([[1,-0.25],[-0.25,1]]) + ' 의 고유값은 λ₁ = 1.25, λ₂ = 0.75다. 큰 고유값 λ₁에 대응하는 주성분 PC1의 방향은?',
+  options:['(1, 1)/√2','(1, −1)/√2','(1, 0)','(0, 1)'],
+  answer:1,
+  steps:[
+    '(R − λ₁I)x = 0 → ' + M([[-0.25,-0.25],[-0.25,-0.25]]) + 'x = 0.',
+    '−0.25x₁ − 0.25x₂ = 0 → <b>x₁ = −x₂</b>.',
+    '단위벡터로 만들면 (1, −1)/√2 → 이것이 <b>PC1</b>. (부호가 반대인 (−1, 1)/√2도 같은 축)'
+  ],
+  trap:'λ가 큰 쪽이 PC1이라는 순서를 놓치는 것, 그리고 부호에 집착하는 것. 상관이 음수(−0.25)라는 것은 “두 특징이 반대로 움직인다”는 뜻이라 PC1이 반대 방향 축이 된다.',
+  hint:'(R − λI)x = 0 에 λ₁을 넣고 방정식을 풀어라.'
+},
+{
+  id:'w12-5', week:12, type:'mc', tag:'PCA · 개념',
+  q:'PCA(주성분분석)에 대한 설명으로 <b>옳지 않은</b> 것은?',
+  options:['축을 바꿔 데이터를 다시 표현하는 것이다.','PC1은 분산이 가장 큰 축이다.','PC2는 PC1에 직교한다.','축을 바꾸면 정보가 손실된다.'],
+  answer:3,
+  steps:[
+    'PCA는 <b>정보 손실 없이 축만 바꿔</b> 표현하는 것 — 뒤쪽 축이 거의 0이라 버릴 수 있는 것.',
+    'PC1은 분산 최대 축, PC2는 PC1에 직교(수직)하면서 다음으로 큰 분산 축.',
+    '따라서 “정보가 손실된다”는 틀린 설명. 교수님: “정보 손실은 아무것도 없어. 축만 바꾼 것.”'
+  ],
+  trap:'“차원을 줄이면 정보를 버린다”는 표현에 끌리는 것. 버리는 것이 아니라 기여가 거의 0인 축을 쓰지 않는 것.',
+  hint:'정보는 그대로, 표현만 바뀐다.'
+},
+{
+  id:'w12-6', week:12, type:'mc', tag:'차원의 저주',
+  q:'차원의 저주(curse of dimensionality)에 대한 설명으로 가장 옳은 것은?',
+  options:[
+    '특징 수가 늘면 필요 연산량이 n' + SUP('m') + '으로 급격히 증가한다.',
+    '데이터 수가 늘면 정확도가 떨어진다.',
+    '차원이 늘면 항상 정확도가 좋아진다.',
+    '차원 축소는 데이터를 삭제하는 것이다.'
+  ],
+  answer:0,
+  steps:[
+    '특징(열) m개, 데이터 n개면 연산량은 <b>n' + SUP('m') + '</b> 규모 (교재 p114).',
+    'm이 조금만 늘어도 폭발적으로 커진다 — n = 1000, m = 4면 10' + SUP('12') + '.',
+    '그래서 PCA로 축을 줄여 대표 축만 쓰는 것. ②는 데이터 수와 특징 수를 혼동, ④는 “정보 손실 없음”과 어긋난다.'
+  ],
+  trap:'n과 m을 바꿔 읽는 것 — n은 사람(행), m은 특징(열). 연산량은 n의 m제곱이다.',
+  hint:'행 = 사람, 열 = 특징. 연산량은 n의 m제곱.'
+}
+];
+
+/* =========================================================================
+   상태 · 저장
+   ========================================================================= */
+const STORE_KEY = 'mbd-final-quiz-v1';
+const MODES = [
+  {key:'all',   label:'전체'},
+  {key:'w9',    label:'9주차'},
+  {key:'w10',   label:'10주차'},
+  {key:'w11',   label:'11주차'},
+  {key:'w12',   label:'12주차'},
+  {key:'wrong', label:'틀린 문제'}
+];
+
+let state = { answers:{}, mode:'all' };
+
+function loadState(){
+  try{
+    const raw = localStorage.getItem(STORE_KEY);
+    if(!raw) return;
+    const s = JSON.parse(raw);
+    if(s && typeof s === 'object'){
+      state.answers = (s.answers && typeof s.answers === 'object') ? s.answers : {};
+      state.mode = MODES.some(m => m.key === s.mode) ? s.mode : 'all';
+    }
+  }catch(e){ /* 파일 앱 등에서 저장이 막혀도 동작에는 지장 없음 */ }
+}
+function saveState(){
+  try{ localStorage.setItem(STORE_KEY, JSON.stringify(state)); }catch(e){}
+}
+
+/* =========================================================================
+   채점
+   ========================================================================= */
+const CIRCLED = ['①','②','③','④','⑤','⑥'];
+
+function normalize(s){
+  return String(s == null ? '' : s)
+    .trim().toLowerCase()
+    .replace(/[\u00A0\u3000]/g,' ')
+    .replace(/\s+/g,'')
+    .replace(/[−–—]/g,'-')
+    .replace(/[×*✕x]/g,'x')
+    .replace(/[(),]/g,'')
+    .replace(/점|개|입니다|이다|정도/g,'')
+    .replace(/\.+$/,'')
+    .replace(/^\+/,'');
+}
+function toNumber(s){
+  const t = normalize(s);
+  if(/^-?\d+(\.\d+)?$/.test(t)) return parseFloat(t);
+  const m = t.match(/^(-?\d+(?:\.\d+)?)\/(-?\d+(?:\.\d+)?)$/);
+  if(m) return parseFloat(m[1]) / parseFloat(m[2]);
+  return null;
+}
+function checkShort(q, raw){
+  if(!String(raw).trim()) return false;
+  const n = normalize(raw);
+  if(q.accept.some(a => normalize(a) === n)) return true;
+  const v = toNumber(raw);
+  if(v !== null){
+    for(const a of q.accept){
+      const av = toNumber(a);
+      if(av !== null && Math.abs(av - v) < 1e-6) return true;
+    }
+  }
+  return false;
+}
+
+/* =========================================================================
+   렌더링
+   ========================================================================= */
+const $ = id => document.getElementById(id);
+const listEl = $('list');
+const modesEl = $('modes');
+
+function questionsInMode(mode){
+  if(mode === 'all') return QUESTIONS.slice();
+  if(mode === 'wrong') return QUESTIONS.filter(q => state.answers[q.id] && !state.answers[q.id].correct);
+  const w = parseInt(mode.slice(1), 10);
+  return QUESTIONS.filter(q => q.week === w);
+}
+
+function renderModes(){
+  modesEl.innerHTML = MODES.map(m =>
+    '<button class="chip' + (state.mode === m.key ? ' on' : '') + '" data-mode="' + m.key + '" role="tab" aria-selected="' + (state.mode === m.key) + '">' +
+    m.label + '</button>'
+  ).join('');
+}
+
+function statsFor(list){
+  const total = list.length;
+  let done = 0, correct = 0;
+  list.forEach(q => {
+    const a = state.answers[q.id];
+    if(a){ done++; if(a.correct) correct++; }
+  });
+  return {total, done, correct};
+}
+
+function renderStats(list){
+  const {total, done, correct} = statsFor(list);
+  $('s-done').textContent = total ? done : '–';
+  $('s-total').textContent = total;
+  $('s-total').parentElement.style.display = total ? 'inline' : 'none';
+  $('s-rate').textContent = done ? Math.round(correct / done * 100) + '%' : '–';
+  $('s-score').textContent = total ? Math.round(correct / total * 100) : 0;
+  $('pbar').style.width = (total ? (done / total * 100) : 0) + '%';
+
+  const label = MODES.find(m => m.key === state.mode).label;
+  $('scope-label').innerHTML = '<b>' + label + '</b> · ' + total + '문항 · 정답 ' + correct + '개';
+}
+
+function buildCard(q, idx){
+  const st = state.answers[q.id];
+  const card = document.createElement('article');
+  card.className = 'card' + (st ? ' answered' : '');
+  card.id = 'card-' + q.id;
+  card.setAttribute('data-qid', q.id);
+
+  let head = '<div class="cardhead">' +
+    '<span class="num">' + (idx + 1) + '</span>' +
+    '<span class="badge week w' + q.week + '">' + q.week + '주차</span>' +
+    '<span class="badge">' + q.tag + '</span>' +
+    '<span class="badge">' + (q.type === 'mc' ? '객관식' : '단답형') + '</span>';
+  if(st){
+    head += '<span class="mark ' + (st.correct ? 'ok' : 'no') + '">' + (st.correct ? '정답' : '오답') + '</span>';
+  }
+  head += '</div>';
+
+  let body = '<div class="qtext">' + q.q + '</div>';
+
+  /* 보기 / 입력 */
+  if(q.type === 'mc'){
+    body += '<div class="opts">' + q.options.map((o, i) => {
+      let cls = 'opt';
+      if(st){
+        cls += ' locked';
+        if(i === q.answer) cls += ' right';
+        else if(i === Number(st.value)) cls += ' wrong';
+        else cls += ' dim';
+      }
+      return '<button class="' + cls + '" data-opt="' + i + '"' + (st ? ' disabled' : '') + '>' +
+             '<span class="bullet">' + (CIRCLED[i] || (i + 1)) + '</span>' +
+             '<span class="olabel">' + o + '</span></button>';
+    }).join('') + '</div>';
+  }else{
+    if(st){
+      body += '<div class="given">내 답 <b class="' + (st.correct ? 'ok-t' : 'no-t') + '">' +
+              escapeHtml(st.value) + '</b><span class="' + (st.correct ? 'ok-t' : 'no-t') + '">' +
+              (st.correct ? '정답' : '오답') + '</span></div>';
+    }else{
+      body += '<form class="answerbox" autocomplete="off">' +
+              '<input type="text" inputmode="text" enterkeyhint="done" placeholder="' +
+              (q.placeholder || '값을 입력') + '" aria-label="답 입력">' +
+              '<button class="btn" type="submit">제출</button></form>';
+    }
+  }
+
+  /* 힌트 */
+  body += '<div class="hintrow"><button class="hintbtn" data-hint="1">힌트 보기</button>' +
+          '<div class="hint" hidden><b>힌트 ·</b> ' + q.hint + '</div></div>';
+
+  /* 피드백 */
+  if(st){
+    body += '<div class="fb ' + (st.correct ? 'ok' : 'no') + '">' +
+      '<div class="fbhead">' + (st.correct ? '✅ 정답입니다' : '❌ 오답입니다') +
+      '<span class="ans">정답 <b>' + answerText(q) + '</b></span></div>' +
+      '<ol class="steps">' + q.steps.map((s, i) =>
+        '<li><span class="sn">' + (i + 1) + '</span><span class="st">' + s + '</span></li>').join('') +
+      '</ol>' +
+      '<div class="trap"><b>⚠️ 함정</b> — ' + q.trap + '</div>' +
+      '<div class="fbfoot"><button class="retry" data-retry="1">다시 풀기</button></div>' +
+      '</div>';
+  }
+
+  card.innerHTML = head + body;
+
+  /* 이벤트 */
+  card.querySelectorAll('.opt').forEach(btn => {
+    btn.addEventListener('click', () => {
+      if(state.answers[q.id]) return;
+      const i = Number(btn.dataset.opt);
+      state.answers[q.id] = {value:i, correct:(i === q.answer), at:Date.now()};
+      saveState();
+      afterAnswer(q);
+    });
+  });
+
+  const form = card.querySelector('form.answerbox');
+  if(form){
+    form.addEventListener('submit', ev => {
+      ev.preventDefault();
+      const input = form.querySelector('input');
+      const raw = input.value;
+      if(!String(raw).trim()){ input.focus(); return; }
+      state.answers[q.id] = {value:String(raw).trim(), correct:checkShort(q, raw), at:Date.now()};
+      saveState();
+      afterAnswer(q);
+    });
+  }
+
+  const hb = card.querySelector('.hintbtn');
+  const hintBox = card.querySelector('.hint');
+  hb.addEventListener('click', () => {
+    const open = !hintBox.hidden;
+    hintBox.hidden = open;
+    hb.textContent = open ? '힌트 보기' : '힌트 닫기';
+  });
+
+  const rb = card.querySelector('.retry');
+  if(rb){
+    rb.addEventListener('click', () => {
+      delete state.answers[q.id];
+      saveState();
+      rerenderCard(q);
+      renderStats(questionsInMode(state.mode));
+      renderModes();
+    });
+  }
+
+  return card;
+}
+
+/* 답한 뒤 화면 갱신: '틀린 문제만'에서 정답이 되면 카드를 즉시 거둔다 */
+function afterAnswer(q){
+  const st = state.answers[q.id];
+  const cur = document.getElementById('card-' + q.id);
+  if(state.mode === 'wrong' && st && st.correct && cur){
+    cur.style.transition = 'opacity .18s ease, transform .18s ease';
+    cur.style.opacity = '0';
+    cur.style.transform = 'translateY(-4px)';
+    setTimeout(() => {
+      renderList();
+      renderModes();
+    }, 180);
+    return;
+  }
+  if(cur) rerenderCard(q);
+  renderStats(questionsInMode(state.mode));
+  renderModes();
+}
+
+function answerText(q){
+  if(q.type === 'mc') return (CIRCLED[q.answer] || (q.answer + 1)) + ' ' + stripTags(q.options[q.answer]);
+  return q.display;
+}
+function stripTags(s){ return String(s).replace(/<[^>]+>/g,''); }
+function escapeHtml(s){
+  return String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+}
+
+function rerenderCard(q){
+  const old = document.getElementById('card-' + q.id);
+  if(!old) return;
+  const idx = Number(old.dataset.idx || 0);
+  const fresh = buildCard(q, idx);
+  fresh.dataset.idx = idx;
+  const openHint = old.querySelector('.hint') && !old.querySelector('.hint').hidden;
+  old.replaceWith(fresh);
+  if(openHint){
+    const hb = fresh.querySelector('.hintbtn');
+    const hx = fresh.querySelector('.hint');
+    if(hb && hx){ hx.hidden = false; hb.textContent = '힌트 닫기'; }
+  }
+}
+
+function renderList(){
+  const list = questionsInMode(state.mode);
+  renderStats(list);
+  listEl.innerHTML = '';
+  if(!list.length){
+    const div = document.createElement('div');
+    div.className = 'empty';
+    div.innerHTML = state.mode === 'wrong'
+      ? '<span class="big">🎉</span>틀린 문제가 없습니다.<br>전체 모드에서 새 문제를 풀어 보세요.'
+      : '<span class="big">📭</span>이 범위에는 문제가 없습니다.';
+    listEl.appendChild(div);
+    return;
+  }
+  list.forEach((q, i) => {
+    const el = buildCard(q, i);
+    el.dataset.idx = i;
+    listEl.appendChild(el);
+  });
+}
+
+/* 모드 전환 */
+modesEl.addEventListener('click', ev => {
+  const btn = ev.target.closest('.chip');
+  if(!btn) return;
+  state.mode = btn.dataset.mode;
+  saveState();
+  renderModes();
+  renderList();
+  window.scrollTo({top:0, behavior:'smooth'});
+});
+
+/* 초기화 */
+$('reset').addEventListener('click', () => {
+  if(!Object.keys(state.answers).length){ return; }
+  const ok = window.confirm('풀이 기록을 모두 지우고 처음부터 다시 풀까요?');
+  if(!ok) return;
+  state.answers = {};
+  saveState();
+  renderModes();
+  renderList();
+});
+
+/* 시작 */
+loadState();
+renderModes();
+renderList();
+</script>
+</body>
+</html>

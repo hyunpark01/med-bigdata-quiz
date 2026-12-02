@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#ffffff">
 <meta name="robots" content="noindex, nofollow">
-<title>의료빅데이터분석 기말 예상문제 · 9–12주차</title>
+<title>의료빅데이터분석 기말 예상문제 · 9–13주차</title>
 <style>
   :root{
     --bg:#f4f5f8;
@@ -118,6 +118,7 @@
   .badge.w10{color:#0f7a52;background:#edf9f3;border-color:#cdeadf}
   .badge.w11{color:#8a4b00;background:#fff6e9;border-color:#f3ddba}
   .badge.w12{color:#7a2fa8;background:#f8f0ff;border-color:#e9d6fa}
+  .badge.w13{color:#a01a5c;background:#fdeff6;border-color:#f6cfe3}
   .mark{margin-left:auto;font-size:11px;font-weight:750;padding:2px 8px;border-radius:99px}
   .mark.ok{color:var(--ok);background:var(--ok-soft)}
   .mark.no{color:var(--no);background:var(--no-soft)}
@@ -280,11 +281,11 @@
   <div class="wrap">
     <div class="brand">
       <h1><span class="dot"></span>의료빅데이터분석 기말 예상문제</h1>
-      <p>9–12주차 · 행렬연산 · 표준화/상관행렬 · CNN · PCA · 전 24문항</p>
+      <p>9–13주차 · 행렬연산 · 상관행렬 · CNN · PCA · 고유값/PC · 전 34문항</p>
     </div>
 
     <div class="stats">
-      <div class="stat"><div class="k">진행</div><div class="v"><span id="s-done">0</span><small>/<span id="s-total">24</span></small></div></div>
+      <div class="stat"><div class="k">진행</div><div class="v"><span id="s-done">0</span><small>/<span id="s-total">34</span></small></div></div>
       <div class="stat"><div class="k">정답률</div><div class="v"><span id="s-rate">–</span></div></div>
       <div class="stat hl"><div class="k">점수</div><div class="v"><span id="s-score">0</span><small>점</small></div></div>
     </div>
@@ -298,7 +299,7 @@
 <main>
   <div class="wrap">
     <div class="scope-note">
-      <span id="scope-label">전체 24문항</span>
+      <span id="scope-label">전체 34문항</span>
       <button class="reset" id="reset">기록 초기화</button>
     </div>
     <div id="list"></div>
@@ -306,7 +307,7 @@
 </main>
 
 <footer class="wrap">
-  정답 수치는 9–12주차 판서·자료를 기준으로 Python으로 전부 재검산했습니다.<br>
+  정답 수치는 9–13주차 판서·자료를 기준으로 Python으로 전부 재검산했습니다.<br>
   <b>계산 순서만 지키면 점수는 따라옵니다.</b> 막히면 힌트 → 풀이 순서로 보세요.
 </footer>
 
@@ -658,6 +659,152 @@ const QUESTIONS = [
   trap:'n과 m을 바꿔 읽는 것 — n은 사람(행), m은 특징(열). 연산량은 n의 m제곱이다.',
   hint:'행 = 사람, 열 = 특징. 연산량은 n의 m제곱.'
 }
+/* ===================== 13주차 (판서 14쪽 + 강의 2차시) ===================== */
+{
+  id:'w13-1', week:13, type:'mc', tag:'고유값 · 예제 K',
+  q:'K = ' + M([[-1,2],[3,4]]) + ' 의 고유값으로 옳은 것은?',
+  options:['5, −2','−5, 2','10, −1','3, −4'],
+  answer:0,
+  steps:[
+    '고유값은 <b>det(K − λI) = 0</b>을 풀어 구한다.',
+    'K − λI = [[−1−λ, 2], [3, 4−λ]] → det = (−1−λ)(4−λ) − 2·3 = λ² − 3λ − 10.',
+    'λ² − 3λ − 10 = (λ+2)(λ−5) = 0 → <b>λ = 5, −2</b>'
+  ],
+  trap:'전개에서 λ항을 빠뜨리거나 상수항 부호를 놓치는 실수. λ=0을 넣어 −10 = (−2)·(−5)인지 3초 검산한다.',
+  hint:'det(K − λI) = 0 → (λ+2)(λ−5) = 0.'
+},
+{
+  id:'w13-2', week:13, type:'mc', tag:'상관행렬 · 판별',
+  q:'K = ' + M([[-1,2],[3,4]]) + ' 가 상관행렬이 될 수 없는 이유로 가장 옳은 것은?',
+  options:[
+    '대각원소가 1이 아니고 행렬이 대칭도 아니다.',
+    '행렬식이 0이기 때문이다.',
+    '역행렬이 존재하지 않기 때문이다.',
+    '고유값이 모두 양수이기 때문이다.'
+  ],
+  answer:0,
+  steps:[
+    '상관행렬 R은 ① 대각원소가 모두 <b>1</b> ② R<sub>ij</sub> = R<sub>ji</sub>인 <b>대칭행렬</b>.',
+    'K는 대각이 −1, 4이고 2 ≠ 3이라 둘 다 어긋난다.',
+    '따라서 K는 연습용일 뿐, 시험 답은 <b>R의</b> 고유값·고유벡터로 낸다.'
+  ],
+  trap:'det = −10 ≠ 0이라 ②③은 사실이 아니고, 고유값에 −2가 있어 ④도 틀린다.',
+  hint:'상관행렬의 두 성질: 대각 1, 대칭.'
+},
+{
+  id:'w13-3', week:13, type:'mc', tag:'고유벡터 · 예제 K',
+  q:'K의 λ<sub>1</sub> = 5 에 대응하는 고유벡터로 옳은 것은?',
+  options:['[1; 3]','[3; 1]','[1; −3]','[2; −1]'],
+  answer:0,
+  steps:[
+    '(K − 5I)ν = 0 : K − 5I = [[−6, 2], [3, −1]].',
+    '−6ν<sub>1</sub> + 2ν<sub>2</sub> = 0 → ν<sub>2</sub> = 3ν<sub>1</sub> (두 행이 같은 식이라 해가 무수히 많다).',
+    'ν<sub>1</sub> = 1로 두면 <b>ν<sub>1</sub> = [1; 3]</b>. 검산: K[1;3] = [5;15] = 5·[1;3] ✓'
+  ],
+  trap:'④ [2; −1]은 λ<sub>2</sub> = −2의 고유벡터다. ②는 성분을 바꿔 쓴 답.',
+  hint:'(K − λI)ν = 0 에 λ=5를 대입해 한 식만 남긴다.'
+},
+{
+  id:'w13-4', week:13, type:'mc', tag:'PC 축 · 직교',
+  q:'상관행렬 R의 고유벡터 ν<sub>1</sub>, ν<sub>2</sub>에 대한 설명으로 옳은 것은?',
+  options:[
+    'R이 대칭이므로 ν<sub>1</sub>과 ν<sub>2</sub>는 항상 직교한다.',
+    '일반 행렬처럼 직교하지 않을 수 있다.',
+    '|ν<sub>1</sub>| = |ν<sub>2</sub>| = λ<sub>1</sub>이다.',
+    'λ<sub>1</sub> < λ<sub>2</sub>인 순서로 붙인다.'
+  ],
+  answer:0,
+  steps:[
+    '대칭행렬의 서로 다른 고유값에 대응하는 고유벡터는 <b>직교</b>한다.',
+    '그래서 PCA에서 <b>PC1 ⊥ PC2</b>가 성립한다.',
+    '비대칭인 K는 [1;3]·[2;−1] = 2 − 3 = <b>−1 ≠ 0</b> — 직교하지 않는다.'
+  ],
+  trap:'K의 성질(비직교)을 R에 갖다 붙이는 것. 직교는 <b>대칭행렬</b>의 성질이다.',
+  hint:'직교는 R이 대칭행렬이기 때문이다.'
+},
+{
+  id:'w13-5', week:13, type:'mc', tag:'역행렬 2×2',
+  q:'A = ' + M([[1,2],[3,4]]) + ' 의 역행렬은?',
+  options:[
+    M([[-2,1],[1.5,-0.5]]),
+    M([[4,-2],[-3,1]]),
+    M([[2,-1],[-1.5,0.5]]),
+    '역행렬이 존재하지 않는다.'
+  ],
+  answer:0,
+  steps:[
+    'det(A) = 1·4 − 2·3 = <b>−2</b> (≠ 0이므로 역행렬이 존재).',
+    'A<sup>−1</sup> = (1/det)·[[d, −b], [−c, a]] = (1/−2)·[[4, −2], [−3, 1]].',
+    '= <b>[[−2, 1], [1.5, −0.5]]</b>. 검산: A·A<sup>−1</sup> = [[1,0],[0,1]] = I ✓'
+  ],
+  trap:'1/det를 곱하지 않고 [[4, −2], [−3, 1]]만 쓰는 것이 가장 흔한 실수(②). 대각을 바꾸고 나머지 부호를 바꾼 뒤 det로 나눈다.',
+  hint:'(1/det)·[[d, −b], [−c, a]], det = ad − bc.'
+},
+{
+  id:'w13-6', week:13, type:'short', tag:'고유벡터 · λ₂',
+  q:'K의 λ<sub>2</sub> = −2 에 대응하는 고유벡터를 성분이 모두 정수인 것으로 하나 쓰시오. <span class="lead">(예: [2; -1])</span>',
+  accept:['[2;-1]','2;-1','[2,-1]','2,-1','[2 -1]','v=[2;-1]','[2;−1]'],
+  display:'[2; −1]', placeholder:'예: [2; -1]',
+  steps:[
+    '(K + 2I)ν = 0 : K + 2I = [[1, 2], [3, 6]].',
+    'ν<sub>1</sub> + 2ν<sub>2</sub> = 0 → 무수히 많은 해.',
+    'ν<sub>1</sub> = 2로 두면 <b>ν<sub>2</sub> = −1</b> → <b>[2; −1]</b>. (ν<sub>1</sub>=1이면 ν<sub>2</sub>=−0.5라 소수가 된다.) 검산: K[2;−1] = [−4;2] = −2·[2;−1] ✓'
+  ],
+  trap:'ν<sub>1</sub> = 1로 두면 −0.5가 나와 소수 답이 된다. 정수가 나오게 성분을 고르는 것이 요령.',
+  hint:'ν<sub>1</sub> + 2ν<sub>2</sub> = 0 을 만족하는 정수 쌍.'
+},
+{
+  id:'w13-7', week:13, type:'short', tag:'상관행렬 · 고유값',
+  q:'R = ' + M([[1,0.6],[0.6,1]]) + ' 의 고유값 λ<sub>1</sub>, λ<sub>2</sub>를 큰 것부터 소수로 쓰시오.',
+  accept:['1.6, 0.4','1.6,0.4','1.6 0.4','1.6/0.4','λ1=1.6, λ2=0.4','1.6,0.4'],
+  display:'λ<sub>1</sub> = 1.6, λ<sub>2</sub> = 0.4', placeholder:'예: 1.6, 0.4',
+  steps:[
+    'det(R − λI) = (1−λ)² − 0.6² = 0.',
+    '1 − λ = ±0.6 → <b>λ<sub>1</sub> = 1.6, λ<sub>2</sub> = 0.4</b>.',
+    '검산: λ<sub>1</sub> + λ<sub>2</sub> = 2 = tr(R) ✓ · λ<sub>1</sub>·λ<sub>2</sub> = 0.64 = det(R) ✓'
+  ],
+  trap:'1−λ = ±0.6에서 부호를 한쪽만 쓰는 실수. 상관행렬 [[1, r], [r, 1]]의 고유값은 1+r, 1−r다.',
+  hint:'(1−λ)² = r² → 1−λ = ±r.'
+},
+{
+  id:'w13-8', week:13, type:'short', tag:'PCA · 분산 설명 비율',
+  q:'3×3 상관행렬 R의 고유값이 1.8, 0.9, 0.3일 때, PC1이 설명하는 분산 비율을 %로 쓰시오.',
+  accept:['60','60%','60퍼센트','60.0'],
+  display:'60%', placeholder:'예: 60',
+  steps:[
+    '상관행렬은 대각이 모두 1이므로 <b>λ의 합 = m = 3</b>.',
+    'PC1의 비율 = λ<sub>1</sub> / (λ<sub>1</sub>+λ<sub>2</sub>+λ<sub>3</sub>) = 1.8 / 3.0.',
+    '= <b>0.6 = 60%</b>'
+  ],
+  trap:'분모에 3(특징 수) 대신 1.8만 쓰거나, 선택한 고유값의 합만 넣는 실수. 상관행렬에서는 λ의 합이 곧 m이다.',
+  hint:'λ의 합 = m = 3.'
+},
+{
+  id:'w13-9', week:13, type:'short', tag:'역행렬 · 원소 계산',
+  q:'A = ' + M([[2,1],[4,3]]) + ' 의 역행렬 A<sup>−1</sup>에서 (1,1) 원소 값을 구하시오.',
+  accept:['1.5','3/2'],
+  display:'1.5', placeholder:'예: 1.5',
+  steps:[
+    'det(A) = 2·3 − 1·4 = 2.',
+    'A<sup>−1</sup> = (1/2)·[[3, −1], [−4, 2]].',
+    '(1,1) 원소 = 3/2 = <b>1.5</b>'
+  ],
+  trap:'공식 [[d, −b], [−c, a]]에서 d = 3을 1/det와 곱하지 않고 3으로 쓰는 실수.',
+  hint:'(1,1) 자리는 d/det = 3/2.'
+},
+{
+  id:'w13-10', week:13, type:'short', tag:'검산 · 대각합',
+  q:'K = ' + M([[-1,2],[3,4]]) + ' 의 두 고유값을 더한 값을 구하시오.',
+  accept:['3'],
+  display:'3', placeholder:'예: 3',
+  steps:[
+    '고유값의 합 = <b>대각합 tr(K)</b> = −1 + 4 = <b>3</b>.',
+    '실제로 λ<sub>1</sub> + λ<sub>2</sub> = 5 + (−2) = 3 ✓',
+    '상관행렬이면 이 값이 곧 특징 수 m이라 λ 검산에 바로 쓸 수 있다.'
+  ],
+  trap:'λ를 다 구하지 않고 답할 수 있는 검산 문제다. tr과 det로 λ를 확인하는 습관이 계산 실수를 막는다.',
+  hint:'tr(K) = 대각원소의 합.'
+}
 ];
 
 /* =========================================================================
@@ -670,6 +817,7 @@ const MODES = [
   {key:'w10',   label:'10주차'},
   {key:'w11',   label:'11주차'},
   {key:'w12',   label:'12주차'},
+  {key:'w13',   label:'13주차'},
   {key:'wrong', label:'틀린 문제'}
 ];
 
